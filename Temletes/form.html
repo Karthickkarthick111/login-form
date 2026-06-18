@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Simple Form</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<main class="page-shell form-page">
+		<section class="form-card">
+			<p class="eyebrow">Get in touch</p>
+			<h1>Simple contact form</h1>
+			<p class="lead">
+				Fill out the details below and send a message. This form is clean, responsive,
+				and easy to customize for your own use.
+			</p>
+
+			{% if success_message %}
+			<p class="form-status form-status-success">{{ success_message }}</p>
+			{% endif %}
+
+			{% if error_message %}
+			<p class="form-status form-status-error">{{ error_message }}</p>
+			{% endif %}
+
+			<form class="simple-form" action="/form" method="post">
+				<div class="form-grid">
+					<label>
+						<span>First name</span>
+						<input type="text" name="first_name" placeholder="John" required>
+					</label>
+					<label>
+						<span>Last name</span>
+						<input type="text" name="last_name" placeholder="Doe" required>
+					</label>
+				</div>
+
+				<label>
+					<span>Email address</span>
+					<input type="email" name="email" placeholder="john@example.com" required>
+				</label>
+
+				<label>
+					<span>Message</span>
+					<textarea name="message" rows="5" placeholder="Write your message here..." required></textarea>
+				</label>
+
+				<div class="actions form-actions">
+					<button class="button button-primary" type="submit">Send message</button>
+					<a class="button button-secondary" href="/home">Back home</a>
+				</div>
+			</form>
+		</section>
+	</main>
+</body>
+</html>
